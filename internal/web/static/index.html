@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>多集群服务互通控制台 · meshsim</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">🛰️ 多集群服务互通控制台 <span class="sub">三个观测站 · 单进程模拟</span></div>
+  <div class="hinfo">
+    <span>虚拟时间 <b id="vtime">--</b></span>
+    <span>倍速
+      <button id="rate0">暂停</button>
+      <button id="rate60">60×</button>
+      <button id="rate300" class="on">300×</button>
+      <button id="rate1800">1800×</button>
+    </span>
+    <button id="clearDrills" class="warn">一键恢复全部演练</button>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button data-tab="overview" class="on">总览 · 分布与路由</button>
+  <button data-tab="compare">三站公开服务并排</button>
+  <button data-tab="map">三站地图</button>
+  <button data-tab="traffic">跨站流量与压缩</button>
+  <button data-tab="docs">调用说明与在线试调</button>
+</nav>
+
+<main>
+  <!-- 总览 -->
+  <section id="tab-overview" class="tab on">
+    <div class="cards" id="globalCards"></div>
+
+    <h3>站间链路（可设延迟 / 断开）</h3>
+    <table class="grid" id="linkTable"></table>
+
+    <div class="filters">
+      <h3>服务实例与公开登记</h3>
+      <input id="svcFilter" placeholder="按服务名过滤…">
+      <select id="ownerFilter"><option value="">全部负责人</option></select>
+      <label class="ck"><input type="checkbox" id="onlyConflict"> 只看冲突</label>
+    </div>
+    <table class="grid" id="svcTable"></table>
+
+    <h3>各集群调用方当前请求走向</h3>
+    <table class="grid" id="routeTable"></table>
+
+    <h3>最近变化（公开 / 收回 / 换机器 / 冲突 / 演练）</h3>
+    <table class="grid" id="changeTable"></table>
+  </section>
+
+  <!-- 三站并排 -->
+  <section id="tab-compare" class="tab">
+    <p class="hint">同一服务在三站的实例数、所在机器、公开端口/协议与最近一次变化，一眼看全。</p>
+    <table class="grid compare" id="compareTable"></table>
+  </section>
+
+  <!-- 地图 -->
+  <section id="tab-map" class="tab">
+    <div class="mapwrap">
+      <svg id="mapSvg" viewBox="0 0 100 92"></svg>
+      <div id="mapDetail" class="mapDetail">
+        <p class="hint">点击地图上的站点，查看它公开了哪些服务、本站程序又在调用哪些别的站的服务。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流量 -->
+  <section id="tab-traffic" class="tab">
+    <h3>每个服务压缩前后的跨站流量</h3>
+    <table class="grid" id="trafficTable"></table>
+    <h3>最近调用记录</h3>
+    <table class="grid" id="callsTable"></table>
+  </section>
+
+  <!-- 文档与试调 -->
+  <section id="tab-docs" class="tab">
+    <div class="docswrap">
+      <div class="doclist">
+        <input id="docFilter" placeholder="过滤公开服务…">
+        <ul id="docList"></ul>
+      </div>
+      <div class="docpanel" id="docPanel">
+        <p class="hint">左侧选择一个对外公开服务，查看调用示例、参数说明，并可对着真实服务试调一次。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{
+  "seed": 20261101,
+  "startVirtualTime": "2026-11-01T00:00:00Z",
+  "endVirtualTime": "2026-12-01T00:00:00Z",
+  "durationDays": 30,
+  "stations": 3,
+  "services": 36,
+  "instances": 177,
+  "programs": 21,
+  "totalCalls": 6221,
+  "crossSiteCalls": 1290,
+  "localCalls": 4931,
+  "successCalls": 6168,
+  "failedCalls": 53,
+  "crossSuccessRate": 0.9589147286821705,
+  "overallSuccessRate": 0.9914804693779136,
+  "rawBytes": 133492546,
+  "compressedBytes": 106606806,
+  "savedByCompression": 26885740,
+  "compressionRatio": 0.7985974437853631,
+  "conflictMarked": 1,
+  "hashMismatches": 0,
+  "gzipMismatches": 0,
+  "checks": [
+    {
+      "name": "跨站调用与本地调用结果逐字节一致（FNV 哈希 + 同入参台账）",
+      "pass": true,
+      "detail": "不一致 0 笔；同入参同时覆盖本地与跨站路由的参数组 91 组"
+    },
+    {
+      "name": "压缩前后内容逐字节相同（gzip 压缩→解压可逆）",
+      "pass": true,
+      "detail": "线上压缩调用 791 笔；独立重放 96 组载荷，解压不一致 0 组"
+    },
+    {
+      "name": "端口/协议不一致的公开全部正确标记冲突并写明差异",
+      "pass": true,
+      "detail": "预期注入冲突 4 起，变更历史全部可查；当前在标冲突 1 个"
+    },
+    {
+      "name": "全局与分服务统计同逐笔调用记录完全对得上",
+      "pass": true,
+      "detail": "对账 6221 笔调用、133492546 字节原始流量，全部吻合"
+    },
+    {
+      "name": "断网窗口内跨站调用全部按网络断开失败，窗口外无断网误报",
+      "pass": true,
+      "detail": "计划断网窗口 5 个，窗口内断网失败 53 笔，均正确归类"
+    },
+    {
+      "name": "演练期间全部调用强制指向演练站，结束后自动恢复",
+      "pass": true,
+      "detail": "演练 2 场，窗口内强制路由 3 笔，结束后规则恢复（结束时间点后无演练标记）"
+    },
+    {
+      "name": "压缩仅发生在可压缩服务的跨站调用上且字节统计正确",
+      "pass": true,
+      "detail": "压缩调用 791 笔，全部为跨站且压缩后体积更小"
+    },
+    {
+      "name": "冲突公开站不会成为路由目标",
+      "pass": true,
+      "detail": "冲突窗口内误入请求 0 笔，全部规避"
+    }
+  ],
+  "allPass": true
+}
